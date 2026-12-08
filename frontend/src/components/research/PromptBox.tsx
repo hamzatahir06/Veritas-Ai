@@ -72,19 +72,19 @@ export default function PromptBox({ onSubmit, onStop, streaming, showExamples = 
 
   return (
     <div className="group relative flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-2.5 pl-4 shadow-sm sm:px-4 sm:py-3">
-      {/* Border: faded track + brand patches running around it (animation in index.css) */}
+      {/* Border: solid track + one same-width brand beam gliding around it (animation in index.css) */}
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
-        <rect width="100%" height="100%" rx="16" fill="none" strokeWidth="2" className="stroke-brand/30 transition-colors group-focus-within:stroke-brand/55" />
+        <rect width="100%" height="100%" rx="16" fill="none" strokeWidth="2" className="stroke-brand/40 transition-colors group-focus-within:stroke-brand" />
         <rect
           width="100%"
           height="100%"
           rx="16"
           fill="none"
-          pathLength={70}
-          strokeWidth="3.5"
+          pathLength={100}
+          strokeWidth="2"
           strokeLinecap="round"
-          strokeDasharray="7 3"
-          className="prompt-dash stroke-brand"
+          strokeDasharray="18 82"
+          className="prompt-beam stroke-brand transition-opacity group-focus-within:opacity-0"
         />
       </svg>
       <input

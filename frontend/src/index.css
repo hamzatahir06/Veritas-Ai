@@ -146,16 +146,15 @@
   &::-webkit-scrollbar { display: none; }
 }
 
-/* Prompt box border: seven brand-colored patches, evenly spaced, that keep travelling over a
-   faded track so the box reads as live. pathLength=70 on the rect splits the perimeter into 70
-   units whatever its size, so a 10-unit period (7 patch + 3 gap) gives exactly seven patches
-   covering ~70% of the border. */
-.prompt-dash {
-  animation: prompt-dash-run 3.5s linear infinite;
+/* Prompt box border: one brand beam, the same width as the track, gliding around it so the
+   box reads as live without looking broken. pathLength=100 makes the dash 18% of the perimeter
+   whatever the box size; on focus the whole track turns brand and the beam fades out. */
+.prompt-beam {
+  animation: prompt-beam-run 6s linear infinite;
 }
 
-@keyframes prompt-dash-run {
-  to { stroke-dashoffset: -10; } /* one dash period (7 + 3) → seamless loop */
+@keyframes prompt-beam-run {
+  to { stroke-dashoffset: -100; } /* one full lap → seamless loop */
 }
 
 /* Live research status: each new phrase slides up into place, and a brand-colored sheen keeps
@@ -197,7 +196,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .prompt-dash { animation: none; }
+  .prompt-beam { display: none; }
   /* Still: one copy of each row, wrapped and centred. */
   .marquee-track { animation: none; width: auto; justify-content: center; }
   .marquee-track > div { flex-wrap: wrap; justify-content: center; padding: 0 1rem; }
