@@ -12,8 +12,10 @@ const navLinkClass = (active: boolean) =>
   `rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${
     active ? 'bg-brand/20 text-brand' : 'text-white/90 hover:bg-white/10 hover:text-white'
   }`
-const ctaClass =
-  'cursor-pointer rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-black shadow-[0_0_18px_-4px_var(--color-brand)] transition-colors hover:bg-white active:scale-[0.97]'
+const ctaBase = 'cursor-pointer rounded-lg bg-brand px-4 py-2 text-sm font-semibold transition-colors active:scale-[0.97]'
+// Signed out the bar is black (glowing CTA); signed in it is white to match the sidebar.
+const ctaDark = `${ctaBase} text-black shadow-[0_0_18px_-4px_var(--color-brand)] hover:bg-white`
+const ctaLight = `${ctaBase} text-white shadow-sm hover:bg-brand-dark`
 
 type TopBarProps = {
   isSignedIn: boolean
@@ -60,7 +62,7 @@ export default function TopBar({ isSignedIn, user, onSignIn, onSignOut, menuOpen
       onClick={onToggleMenu}
       aria-label={menuOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={menuOpen}
-      className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 ${isSignedIn ? 'lg:hidden' : 'md:hidden'}`}
+      className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors ${isSignedIn ? 'text-ink hover:bg-black/5 lg:hidden' : 'text-white hover:bg-white/10 md:hidden'}`}
     >
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -69,7 +71,13 @@ export default function TopBar({ isSignedIn, user, onSignIn, onSignOut, menuOpen
   )
 
   return (
-    <header className="ui-chrome relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-brand/40 bg-black bg-[radial-gradient(ellipse_60%_120%_at_0%_0%,color-mix(in_srgb,var(--color-brand)_22%,transparent),transparent_70%)] px-3 sm:px-5 lg:px-8">
+    <header
+      className={`ui-chrome relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b px-3 sm:px-5 lg:px-8 ${
+        isSignedIn
+          ? 'border-black/10 bg-white'
+          : 'border-brand/40 bg-black bg-[radial-gradient(ellipse_60%_120%_at_0%_0%,color-mix(in_srgb,var(--color-brand)_22%,transparent),transparent_70%)]'
+      }`}
+    >
       {/* Left: logo, plus the nav links when signed out (signed in, the sidebar carries nav). */}
       <div className="flex min-w-0 items-center gap-3 md:gap-8">
         {isSignedIn ? (
@@ -79,7 +87,7 @@ export default function TopBar({ isSignedIn, user, onSignIn, onSignOut, menuOpen
             {menuButton}
             <Link to="/" aria-label="Veritas AI home" className="transition-opacity hover:opacity-80">
               <span className="sm:hidden"><LogoMark /></span>
-              <span className="hidden sm:block"><BrandLogo onDark /></span>
+              <span className="hidden sm:block"><BrandLogo /></span>
             </Link>
           </div>
         ) : (
@@ -110,14 +118,14 @@ export default function TopBar({ isSignedIn, user, onSignIn, onSignOut, menuOpen
         {isSignedIn ? (
           <>
             <ContactMenu />
-            <Link to="/pricing" className={ctaClass}>
+            <Link to="/pricing" className={ctaLight}>
               Upgrade
             </Link>
             <AccountMenu user={user} onSignOut={onSignOut} />
           </>
         ) : (
           <>
-            <button onClick={onSignIn} className={ctaClass}>
+            <button onClick={onSignIn} className={ctaDark}>
               Sign up
             </button>
             {menuButton}

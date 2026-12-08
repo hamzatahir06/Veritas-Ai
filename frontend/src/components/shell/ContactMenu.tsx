@@ -51,7 +51,7 @@ export default function ContactMenu() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label="Contact us"
-        className="flex h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-white/30 px-2 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/10 sm:px-3"
+        className="flex h-9 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border border-black/25 px-2 text-sm font-medium text-ink transition-colors hover:border-black/40 hover:bg-black/5 sm:px-3"
       >
         {/* Icon-only on phones, so the signed-in bar still fits a 320px screen. */}
         <ContactIcon name="mail" className="h-4 w-4 sm:hidden" />
